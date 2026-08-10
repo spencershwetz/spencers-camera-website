@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { AnalyticsEvents } from "./AnalyticsEvents";
+import { GoogleAnalytics } from "./GoogleAnalytics";
 import "./globals.css";
 import { product, siteUrl } from "./siteContent";
 
@@ -79,6 +81,8 @@ export default function RootLayout({
     >
       <body className="min-h-full">
         {children}
+        <AnalyticsEvents />
+        <GoogleAnalytics />
         <Analytics />
       </body>
     </html>
