@@ -1,6 +1,5 @@
 "use client";
 
-import { track } from "@vercel/analytics";
 import { useEffect } from "react";
 
 declare global {
@@ -22,15 +21,6 @@ export function AnalyticsEvents() {
 
       const eventName = link.dataset.analyticsEvent ?? "link_click";
       const location = link.dataset.analyticsLocation ?? "";
-      const vercelEventName =
-        eventName === "app_store_click" ? "App Store Click" : eventName;
-
-      track(vercelEventName, {
-        app_name: "Spencer's Camera",
-        click_location: location,
-        link_url: link.href,
-      });
-
       window.gtag?.("event", eventName, {
         event_category: "engagement",
         link_url: link.href,
