@@ -21,7 +21,7 @@ const ogImageAlt =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Spencer's Camera - iOS Pro Video Camera App for iPhone",
+    default: product.title,
     template: "%s - Spencer's Camera",
   },
   description: product.description,
@@ -35,9 +35,9 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    url: siteUrl,
+    url: "/",
     siteName: product.websiteName,
-    title: "Spencer's Camera - iOS Pro Video Camera App for iPhone",
+    title: product.title,
     description: product.description,
     images: [
       {
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Spencer's Camera - iOS Pro Video Camera App for iPhone",
+    title: product.title,
     description: product.description,
     images: {
       url: "/og.png",

@@ -1,15 +1,16 @@
 export const siteUrl = "https://camerapa.com";
 export const appStoreUrl =
-  "https://apps.apple.com/us/app/pro-video-camera-by-spencer/id6744284795";
+  "https://apps.apple.com/us/app/provideo-camera-spencer/id6744284795";
 export const supportEmail = "support@spencerscamera.app";
 
 export const product = {
   name: "Spencer's Camera",
   websiteName: "Spencer's Camera",
-  storeName: "Pro Video Camera by Spencer",
-  subtitle: "iOS pro video, shutter priority, custom LUTs",
+  storeName: "ProVideo Camera Spencer",
+  title: "Spencer's Camera | Manual Video Camera for iPhone and iPad",
+  subtitle: "Pro video for iPhone and iPad",
   description:
-    "Spencer's Camera is a pro iPhone video app with shutter angle, Apple Log, LUT preview, remote control, and Apple Watch tools — built by DIT Spencer Shwetz.",
+    "Record video on iPhone and iPad with manual exposure, shutter priority and live LUT previews. Find Spencer’s Camera on the App Store as ProVideo Camera Spencer.",
   features: [
     "Cinema-style shutter angle and shutter priority",
     "Manual exposure with EV bias and white balance",
@@ -44,34 +45,24 @@ export const product = {
 
 export const screenshots = [
   {
-    src: "/product/recording.jpg",
-    alt: "Spencer's Camera main recording screen with pro video controls.",
-    title: "Production controls",
+    src: "/product/cockpit.webp",
+    alt: "Spencer’s Camera framing a pilot in a cockpit, with video settings and recording controls visible.",
+    title: "Camera controls",
   },
   {
-    src: "/product/shutter-priority.jpg",
-    alt: "Shutter priority controls in Spencer's Camera.",
+    src: "/product/shutter.webp",
+    alt: "Shutter Priority set to 180° with automatic ISO for an outdoor portrait.",
     title: "Shutter priority",
   },
   {
-    src: "/product/el-zone-pier.jpg",
-    alt: "EL Zone exposure visualization in Spencer's Camera.",
-    title: "EL Zone",
+    src: "/product/balance.webp",
+    alt: "White balance and tint dials over a portrait, with color temperature set to 5200 K.",
+    title: "White balance",
   },
   {
-    src: "/product/audio-input.jpg",
-    alt: "Audio input controls in Spencer's Camera.",
-    title: "Audio input",
-  },
-  {
-    src: "/product/lut-preview-road.jpg",
-    alt: "Workflow and professional video tools in Spencer's Camera.",
-    title: "LUT preview",
-  },
-  {
-    src: "/product/ev-bias.jpg",
-    alt: "EV bias control in Spencer's Camera.",
-    title: "EV bias",
+    src: "/product/iso.webp",
+    alt: "Manual exposure dial showing ISO 800 in the camera preview.",
+    title: "Manual ISO",
   },
 ];
 
@@ -83,7 +74,7 @@ export const featureGroups = [
   },
   {
     eyebrow: "Formats",
-    title: "Built for modern iPhone recording",
+    title: "Apple Log and ProRes RAW",
     body: "Record H.264, HEVC 8-bit or 10-bit, Dolby Vision, HLG HDR, Apple Log, Apple Log 2, ProRes RAW, and ProRes RAW HQ where the device supports it.",
   },
   {
@@ -93,12 +84,17 @@ export const featureGroups = [
   },
   {
     eyebrow: "Control",
-    title: "Solo-operator tools for real shoots",
+    title: "Remote camera control",
     body: "Use Wi-Fi peer-to-peer remote camera control, Apple Watch controls, Camera Control button support, AirPods recording controls, external monitors, and external storage.",
   },
 ];
 
 export const faqItems = [
+  {
+    question: "What is Spencer’s Camera called on the App Store?",
+    answer:
+      "Look for ProVideo Camera Spencer by Spencer Shwetz. It’s the same app shown here.",
+  },
   {
     question: "Is Spencer's Camera free?",
     answer:
@@ -107,7 +103,7 @@ export const faqItems = [
   {
     question: "Which devices can run the app?",
     answer:
-      "Spencer's Camera requires iOS 18 or later on iPhone. The Apple Watch companion app requires watchOS 10.6 or later.",
+      "Use an iPhone with iOS 18 or later or an iPad with iPadOS 18 or later. The Apple Watch companion app requires watchOS 10.6 or later.",
   },
   {
     question: "Does every iPhone support ProRes RAW, Apple Log 2, and spatial audio?",
@@ -127,7 +123,7 @@ export const faqItems = [
   {
     question: "Does the app collect my data?",
     answer:
-      "The App Store privacy label currently states that the developer does not collect data from this app.",
+      "The app uses product interaction data for analytics and diagnostics to help troubleshoot problems. See App Privacy on the App Store for the full disclosure.",
   },
 ];
 

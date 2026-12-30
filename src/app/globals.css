@@ -45,7 +45,8 @@ img {
 }
 
 main {
-  overflow: hidden;
+  overflow: clip;
+  overflow-wrap: anywhere;
 }
 
 .hero {
@@ -58,9 +59,7 @@ main {
   position: absolute;
   inset: 0;
   z-index: -2;
-  background:
-    linear-gradient(90deg, rgba(8, 9, 11, 0.98), rgba(8, 9, 11, 0.82) 48%, rgba(8, 9, 11, 0.4)),
-    linear-gradient(180deg, rgba(8, 9, 11, 0.08), var(--background));
+  background: radial-gradient(ellipse 46% 77% at 78% 46%, #63381e 0%, #281b16 46%, transparent 90%);
 }
 
 .topbar {
@@ -100,18 +99,18 @@ main {
 
 .heroInner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.78fr);
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.72fr);
   align-items: center;
   gap: clamp(2rem, 6vw, 6rem);
   width: min(1180px, calc(100% - 40px));
   min-height: calc(100svh - 90px);
   margin: 0 auto;
-  padding: 24px 0 72px;
+  padding: 24px 0 52px;
 }
 
 .heroCopy {
   max-width: 720px;
-  animation: rise 720ms ease both;
+  min-width: 0;
 }
 
 .eyebrow,
@@ -127,14 +126,14 @@ main {
 .hero h1 {
   margin: 0;
   max-width: 9ch;
-  font-size: clamp(4.4rem, 10vw, 9.8rem);
-  line-height: 0.84;
-  font-weight: 860;
-  letter-spacing: 0;
+  font-size: min(9.6vw, 8.1rem);
+  line-height: 0.92;
+  font-weight: 830;
+  letter-spacing: -0.029em;
 }
 
 .heroLead {
-  max-width: 610px;
+  max-width: 540px;
   margin: 28px 0 0;
   color: rgba(244, 239, 230, 0.82);
   font-size: clamp(1.16rem, 2vw, 1.48rem);
@@ -190,30 +189,15 @@ main {
 }
 
 .phoneStage {
-  position: relative;
   display: flex;
-  align-items: center;
   justify-content: center;
-  min-height: min(68svh, 680px);
-  padding: clamp(1rem, 3vw, 2rem);
-  border: 1px solid rgba(244, 239, 230, 0.1);
-  border-radius: 28px;
-  background:
-    radial-gradient(circle at 50% 15%, rgba(255, 79, 54, 0.14), transparent 34%),
-    linear-gradient(180deg, rgba(244, 239, 230, 0.05), rgba(244, 239, 230, 0.015));
-  animation: floatIn 880ms ease both;
 }
 
 .phoneShot {
-  position: relative;
-  width: min(34vw, 360px);
+  width: min(32vw, 350px, max(255px, calc((100svh - 172px) * 0.46)));
   height: auto;
-  border-radius: 40px;
-  box-shadow: 0 34px 90px rgba(0, 0, 0, 0.46);
-}
-
-.phoneShotMain {
-  z-index: 2;
+  border-radius: 13% / 6%;
+  box-shadow: 0 0 0 2px #665952, 0 0 0 5px #19171a, 0 30px 62px rgba(0, 0, 0, 0.55);
 }
 
 .section {
@@ -225,7 +209,6 @@ main {
 }
 
 .sectionCopy h2,
-.showcaseCopy h2,
 .docsTeaser h2,
 .finalCta h2,
 .subpageHero h1 {
@@ -237,7 +220,6 @@ main {
 }
 
 .sectionCopy > p,
-.showcaseCopy p,
 .docsTeaser > p,
 .subpageHero p,
 .feature span,
@@ -334,37 +316,9 @@ main {
   font-weight: 800;
 }
 
-.showcase {
-  display: grid;
-  grid-template-columns: minmax(260px, 0.66fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(2rem, 8vw, 8rem);
-  padding: clamp(5rem, 10vw, 8rem) clamp(1.25rem, 7vw, 7rem);
-  background:
-    linear-gradient(120deg, rgba(25, 183, 164, 0.16), transparent 34%),
-    var(--panel);
-}
-
-.showcase img {
-  width: min(420px, 100%);
-  height: auto;
-  justify-self: center;
-  border-radius: 42px;
-  box-shadow: 0 34px 90px rgba(0, 0, 0, 0.42);
-}
-
-.showcaseCopy {
-  max-width: 720px;
-}
-
-.showcaseCopy p:last-child {
-  margin-top: 1.4rem;
-  max-width: 620px;
-}
-
 .imageStrip {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1px;
   background: var(--line);
   border-block: 1px solid var(--line);
@@ -372,13 +326,15 @@ main {
 
 .imageStrip figure {
   min-width: 0;
+  text-align: center;
   margin: 0;
   padding: clamp(1rem, 2.5vw, 2rem);
   background: var(--background);
 }
 
 .imageStrip img {
-  width: 100%;
+  width: min(100%, 284px);
+  margin: auto;
   height: auto;
   border-radius: 32px;
   box-shadow: 0 20px 70px rgba(0, 0, 0, 0.34);
@@ -424,6 +380,15 @@ main {
 
 .docsTeaser p {
   margin: 0;
+}
+
+.docsTeaser p a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.faqPreview .textLink {
+  margin-top: 1.5rem;
 }
 
 .faqList {
@@ -598,35 +563,18 @@ main {
   font-weight: 820;
 }
 
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes floatIn {
-  from {
-    opacity: 0;
-    transform: translateY(24px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 @media (max-width: 920px) {
   .heroInner,
-  .showcase,
   .creatorNote,
   .docsHero,
   .docsLayout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .heroInner {
@@ -634,9 +582,9 @@ main {
     padding-bottom: 28px;
   }
 
-  .phoneStage {
-    min-height: auto;
-    padding: 1.25rem;
+  .heroBackdrop {
+    background-position: center;
+    background-image: radial-gradient(ellipse 80% 48% at 50% 76%, #63381e, #281b16 57%, transparent 99%);
   }
 
   .phoneShot {
@@ -644,7 +592,6 @@ main {
   }
 
   .featureGrid,
-  .imageStrip,
   .workflowList {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -673,25 +620,42 @@ main {
 
 @media (max-width: 640px) {
   .topbar {
-    align-items: flex-start;
-    flex-direction: column;
+    gap: 10px;
+    padding-block: 18px;
+  }
+
+  .brand {
+    font-size: 0.88rem;
+    gap: 8px;
+  }
+
+  .brand img {
+    width: 36px;
+    height: 36px;
   }
 
   .navLinks {
-    width: 100%;
-    justify-content: space-between;
+    font-size: 0.86rem;
+    gap: 12px;
   }
 
   .hero h1 {
-    font-size: clamp(3.7rem, 19vw, 5.8rem);
+    font-size: min(17.6vw, 6rem);
+  }
+
+  .heroActions {
+    margin-top: 24px;
+    gap: 10px;
+  }
+
+  .secondaryCta {
+    font-size: 0.93rem;
+    padding-inline: 16px;
   }
 
   .heroLead {
+    margin-top: 18px;
     font-size: 1.08rem;
-  }
-
-  .phoneStage {
-    min-height: auto;
   }
 
   .phoneShot {
@@ -700,7 +664,6 @@ main {
   }
 
   .sectionCopy h2,
-  .showcaseCopy h2,
   .creatorNote h2,
   .docsTeaser h2,
   .finalCta h2,
@@ -717,5 +680,19 @@ main {
   .feature,
   .workflowList article {
     min-height: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero .navLinks a:last-child,
+  .subpageTopbar .navLinks a[aria-current="page"] {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .secondaryCta {
+    font-size: 0.84rem;
+    padding-inline: 10px;
   }
 }

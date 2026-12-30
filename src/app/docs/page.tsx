@@ -1,39 +1,47 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { appStoreUrl, docsSections, product, siteUrl } from "../siteContent";
+import { appStoreUrl, docsSections, product, screenshots, siteUrl } from "../siteContent";
+
+const title = "Video Camera Guide for iPhone and iPad";
+const description =
+  "Learn how to set shutter angle, record Apple Log, preview LUTs and pair a remote camera in Spencer’s Camera. Includes audio, storage and export settings.";
 
 export const metadata: Metadata = {
-  title: "Docs",
-  description:
-    "Spencer's Camera docs covering setup, exposure, recording formats, LUTs, audio, remote camera, Apple Watch, overlays, presets, export, and troubleshooting.",
-  alternates: {
-    canonical: "/docs",
+  title,
+  description,
+  alternates: { canonical: "/docs" },
+  openGraph: {
+    title: `${title} - ${product.name}`,
+    description,
+    url: "/docs",
+    siteName: product.name,
+    images: ["/og.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${title} - ${product.name}`,
+    description,
+    images: ["/og.png"],
   },
 };
 
 export default function DocsPage() {
-  const howToSchema = {
+  const guideSchema = {
     "@context": "https://schema.org",
-    "@type": "HowTo",
-    name: "Set up Spencer's Camera for a pro iPhone video shoot",
-    description:
-      "A complete guide to Spencer's Camera setup, capture modes, settings, formats, LUTs, audio, remote camera, DockKit, Apple Watch, overlays, external displays, shortcuts, presets, library export, and troubleshooting.",
+    "@type": "TechArticle",
+    headline: "Spencer’s Camera guide",
+    description,
     url: `${siteUrl}/docs`,
-    step: docsSections.flatMap((section) =>
-      section.steps.map((step) => ({
-        "@type": "HowToStep",
-        name: section.title,
-        text: step,
-      })),
-    ),
+    articleSection: docsSections.map((section) => section.title),
+    image: `${siteUrl}${screenshots[1].src}`,
   };
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(guideSchema) }}
       />
       <main className="subpage docsPage">
         <nav className="topbar subpageTopbar" aria-label="Primary navigation">
@@ -42,7 +50,7 @@ export default function DocsPage() {
             <span>{product.name}</span>
           </Link>
           <div className="navLinks">
-            <Link href="/docs">Docs</Link>
+            <Link href="/docs" aria-current="page">Docs</Link>
             <Link href="/faq">FAQ</Link>
             <a href={appStoreUrl}>App Store</a>
           </div>
@@ -59,12 +67,12 @@ export default function DocsPage() {
             </p>
           </div>
           <Image
-            src="/product/lut-preview-road.jpg"
-            alt="Spencer's Camera workflow screenshot."
-            width={900}
-            height={1956}
+            src={screenshots[1].src}
+            alt={screenshots[1].alt}
+            width={828}
+            height={1800}
             sizes="(max-width: 720px) 70vw, 340px"
-            priority
+            preload
           />
         </header>
 
@@ -81,7 +89,6 @@ export default function DocsPage() {
           <section className="docsContent">
             {docsSections.map((section) => (
               <article id={section.id} key={section.id}>
-                <p className="sectionKicker">{section.title}</p>
                 <h2>{section.title}</h2>
                 <p>{section.summary}</p>
                 <ol>

@@ -3,12 +3,26 @@ import Image from "next/image";
 import Link from "next/link";
 import { appStoreUrl, faqItems, product, siteUrl } from "../siteContent";
 
+const title = "Camera FAQ, Pricing and Compatibility";
+const description =
+  "Find Spencer’s Camera on the App Store, check iPhone and iPad compatibility, and get answers about pricing, recording formats, LUTs and remote control.";
+
 export const metadata: Metadata = {
-  title: "FAQ",
-  description:
-    "Frequently asked questions about Spencer's Camera pricing, supported iPhones, custom LUTs, remote camera control, privacy, and recording formats.",
-  alternates: {
-    canonical: "/faq",
+  title,
+  description,
+  alternates: { canonical: "/faq" },
+  openGraph: {
+    title: `${title} - ${product.name}`,
+    description,
+    url: "/faq",
+    siteName: product.name,
+    images: ["/og.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${title} - ${product.name}`,
+    description,
+    images: ["/og.png"],
   },
 };
 
@@ -41,7 +55,7 @@ export default function FAQPage() {
           </Link>
           <div className="navLinks">
             <Link href="/docs">Docs</Link>
-            <Link href="/faq">FAQ</Link>
+            <Link href="/faq" aria-current="page">FAQ</Link>
             <a href={appStoreUrl}>App Store</a>
           </div>
         </nav>
