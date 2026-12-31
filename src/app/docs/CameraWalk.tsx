@@ -44,5 +44,5 @@ const tours: Record<string, Frame[]> = {
 };
 
 export function CameraWalk({ id, title }: { id: string; title: string }) {
-  return tours[id] ? <Walk frames={tours[id]} label={title} /> : null;
+  return tours[id] ? <Walk tutorial={id.replaceAll("-", "_")} frames={tours[id]} label={title} /> : null;
 }

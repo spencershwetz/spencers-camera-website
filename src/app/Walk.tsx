@@ -1,5 +1,6 @@
 "use client";
 
+import { useTutorial } from "./useTutorial";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import styles from "./Walk.module.css";
@@ -25,11 +26,11 @@ function Phone({ frame, enlarge }: { frame: Frame; enlarge: () => void }) {
   );
 }
 
-export function Walk({ frames, label }: { frames: Frame[]; label: string }) {
+export function Walk({ frames, label, tutorial }: { frames: Frame[]; label: string; tutorial: string }) {
   const [index, select] = useState(0);
   const [detail, setDetail] = useState<Frame>();
   const dialog = useRef<HTMLDialogElement>(null);
-  const steps = useRef<HTMLDivElement>(null);
+  const steps = useTutorial(tutorial);
   const frame = frames[index];
 
   useEffect(() => {
@@ -50,7 +51,7 @@ export function Walk({ frames, label }: { frames: Frame[]; label: string }) {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
-  }, []);
+  }, [steps]);
 
   function jump(i: number) {
     const row = steps.current?.children[i] as HTMLElement | undefined;
