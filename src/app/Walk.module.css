@@ -66,9 +66,15 @@
 .step small { font-size: 12px; font-weight: 700; color: var(--spot); text-transform: uppercase; letter-spacing: .14em; }
 .walk .step h3 { font-size: clamp(32px, 4.8cqw, 56px); line-height: 1.06; margin: 16px 0 22px; letter-spacing: -.045em; text-wrap: balance; }
 .copy { color: var(--muted, var(--copy)); font-size: clamp(17px, 1.7cqw, 20px); line-height: 1.58; }
-.walk .shot { position: relative; width: min(96%, calc((100svh - var(--bar) - 80px) * .45), 350px); cursor: zoom-in; }
+.walk .shot { position: relative; width: min(96%, calc((100svh - var(--bar) - 80px) * .49), 350px); cursor: zoom-in; }
+.shot:focus-visible { border-radius: 16% / 7.84%; outline: 2px solid var(--spot); outline-offset: 3px; }
 .shot img { display: block; width: 100%; height: auto; }
-.shot span {
+.displayArea {
+  /* The 1320 × 2868 display is inset 75 × 66 in the 1470 × 3000 frame. */
+  position: absolute;
+  inset: 2.2% 5.10204%;
+}
+.displayArea span {
   position: absolute;
   transform: translate(-50%,-50%);
   width: 16%;
@@ -82,7 +88,7 @@
 .controls button:hover { text-decoration: underline; text-underline-offset: 4px; }
 .zoom { margin: auto; padding: 0; background: transparent; border: 0; max-height: 100dvh; max-width: 100%; }
 .zoom::backdrop { background: #030509ef; }
-.zoom img { width: min(96vw,44dvh); height: auto; display: block; }
+.zoom img { width: min(96vw,47dvh); height: auto; display: block; }
 .zoom button { position: fixed; top: 12px; right: 12px; color: white; background: #252830; border-radius: 50%; width: 44px; height: 44px; font-size: 24px; }
 @container (max-width: 620px) {
   .progress button { flex-direction: column; gap: 4px; padding: 4px 2px; font-size: 12px; }
@@ -95,6 +101,6 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .viewer img { animation: show .23s ease-out; }
-  .shot span { transition: left .22s, top .22s; }
+  .displayArea span { transition: left .22s, top .22s; }
 }
 @keyframes show { from { opacity: .68; transform: translateY(4px); } }

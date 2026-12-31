@@ -122,8 +122,8 @@ export default function Home() {
                 className="phoneShot"
                 src={screenshots[0].src}
                 alt={screenshots[0].alt}
-                width={828}
-                height={1800}
+                width={784}
+                height={1600}
                 sizes="(max-width: 720px) 72vw, 360px"
                 preload
               />
@@ -159,8 +159,8 @@ export default function Home() {
               <Image
                 src={shot.src}
                 alt={shot.alt}
-                width={828}
-                height={1800}
+                width={784}
+                height={1600}
                 sizes="(max-width: 900px) 42vw, 280px"
                 loading="lazy"
               />

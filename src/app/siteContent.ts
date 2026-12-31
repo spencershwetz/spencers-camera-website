@@ -45,22 +45,22 @@ export const product = {
 
 export const screenshots = [
   {
-    src: "/product/cockpit.webp",
+    src: "/product/framed/cockpit.webp",
     alt: "Spencer’s Camera framing a pilot in a cockpit, with video settings and recording controls visible.",
     title: "Camera controls",
   },
   {
-    src: "/product/shutter-priority.jpg",
+    src: "/product/framed/shutter-priority.webp",
     alt: "Shutter Priority set to 180° with automatic ISO over a beach at sunset.",
     title: "Shutter priority",
   },
   {
-    src: "/product/el-zone-pier.jpg",
+    src: "/product/framed/el-zone-pier.webp",
     alt: "EL Zone exposure bands over a pier at sunset.",
     title: "EL Zone",
   },
   {
-    src: "/product/iso.webp",
+    src: "/product/framed/iso.webp",
     alt: "Manual exposure dial showing ISO 800 in the camera preview.",
     title: "Manual ISO",
   },

@@ -196,8 +196,7 @@ main {
 .phoneShot {
   width: min(32vw, 350px, max(255px, calc((100svh - 172px) * 0.46)));
   height: auto;
-  border-radius: 13% / 6%;
-  box-shadow: 0 0 0 2px #665952, 0 0 0 5px #19171a, 0 30px 62px rgba(0, 0, 0, 0.55);
+  filter: drop-shadow(0 15px 31px rgba(0, 0, 0, 0.55));
 }
 
 .section {
@@ -336,8 +335,7 @@ main {
   width: min(100%, 284px);
   margin: auto;
   height: auto;
-  border-radius: 32px;
-  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.34);
+  filter: drop-shadow(0 10px 35px rgba(0, 0, 0, 0.34));
 }
 
 .imageStrip figcaption {
@@ -472,8 +470,7 @@ main {
   width: min(320px, 100%);
   height: auto;
   justify-self: end;
-  border-radius: 34px;
-  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.42);
+  filter: drop-shadow(0 14px 40px rgba(0, 0, 0, 0.42));
 }
 
 .faqPageList {
@@ -660,7 +657,6 @@ main {
 
   .phoneShot {
     width: min(70vw, 290px);
-    border-radius: 32px;
   }
 
   .sectionCopy h2,

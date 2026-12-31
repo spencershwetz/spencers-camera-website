@@ -15,8 +15,12 @@ export type Frame = {
 function Phone({ frame, enlarge }: { frame: Frame; enlarge: () => void }) {
   return (
     <button type="button" className={styles.shot} onClick={enlarge} aria-label={"Enlarge " + frame.alt}>
-      <Image key={frame.src} src={frame.src} width={804} height={1748} unoptimized alt={frame.alt} />
-      {frame.point && <span style={{ left: frame.point[0] + "%", top: frame.point[1] + "%" }} />}
+      <Image key={frame.src} src={frame.src} width={784} height={1600} unoptimized alt={frame.alt} />
+      {frame.point && (
+        <span className={styles.displayArea} aria-hidden="true">
+          <span style={{ left: frame.point[0] + "%", top: frame.point[1] + "%" }} />
+        </span>
+      )}
     </button>
   );
 }
@@ -93,7 +97,7 @@ export function Walk({ frames, label }: { frames: Frame[]; label: string }) {
         </div>
       </div>
       <dialog ref={dialog} className={styles.zoom} aria-label={detail?.title} onClick={() => dialog.current?.close()}>
-        {detail && <Image src={detail.src} width={804} height={1748} unoptimized alt={detail.alt} />}
+        {detail && <Image src={detail.src} width={784} height={1600} unoptimized alt={detail.alt} />}
         <button type="button" aria-label="Close screenshot">×</button>
       </dialog>
     </div>

@@ -73,8 +73,8 @@ export default function DocsPage() {
           <Image
             src={screenshots[1].src}
             alt={screenshots[1].alt}
-            width={828}
-            height={1800}
+            width={784}
+            height={1600}
             sizes="(max-width: 720px) 70vw, 340px"
             preload
           />
