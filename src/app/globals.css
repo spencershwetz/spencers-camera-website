@@ -696,3 +696,15 @@ main {
     padding-inline: 10px;
   }
 }
+
+.guideDownload { display: block; width: 156px; margin: 0 auto 60px; }
+.tourLinks { display: flex; flex-wrap: wrap; gap: 20px; color: var(--warm); }
+.subpageTopbar .navLinks { align-items: center; }
+.subpageTopbar .navLinks img { width: 120px; max-width: none; }
+.docsContent { grid-template-columns: minmax(0,1fr); }
+@media (max-width: 500px) {
+  .subpageTopbar .brand span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+}
+@media (min-width: 961px) {
+  .docsLayout aside { max-height: calc(100svh - 48px); overflow: auto; }
+}

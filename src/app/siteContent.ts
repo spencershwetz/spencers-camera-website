@@ -1,6 +1,6 @@
 export const siteUrl = "https://camerapa.com";
 export const appStoreUrl =
-  "https://apps.apple.com/us/app/provideo-camera-spencer/id6744284795";
+  "https://apps.apple.com/app/id6744284795?pt=587683&ct=camerapa_com&mt=8";
 export const supportEmail = "support@spencerscamera.app";
 
 export const product = {
@@ -50,14 +50,14 @@ export const screenshots = [
     title: "Camera controls",
   },
   {
-    src: "/product/shutter.webp",
-    alt: "Shutter Priority set to 180° with automatic ISO for an outdoor portrait.",
+    src: "/product/shutter-priority.jpg",
+    alt: "Shutter Priority set to 180° with automatic ISO over a beach at sunset.",
     title: "Shutter priority",
   },
   {
-    src: "/product/balance.webp",
-    alt: "White balance and tint dials over a portrait, with color temperature set to 5200 K.",
-    title: "White balance",
+    src: "/product/el-zone-pier.jpg",
+    alt: "EL Zone exposure bands over a pier at sunset.",
+    title: "EL Zone",
   },
   {
     src: "/product/iso.webp",

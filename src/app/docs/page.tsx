@@ -1,3 +1,4 @@
+import { CameraWalk } from "./CameraWalk";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -52,7 +53,7 @@ export default function DocsPage() {
           <div className="navLinks">
             <Link href="/docs" aria-current="page">Docs</Link>
             <Link href="/faq">FAQ</Link>
-            <a href={appStoreUrl}>App Store</a>
+            <a data-analytics-event="app_store_click" data-analytics-location="docs" href={appStoreUrl}><Image src="/app-store-badge.svg" width={120} height={40} alt="Download Spencer’s Camera on the App Store" /></a>
           </div>
         </nav>
 
@@ -61,9 +62,12 @@ export default function DocsPage() {
             <p className="sectionKicker">Documentation</p>
             <h1>Spencer&apos;s Camera guide</h1>
             <p>
-              A complete user guide for setup, modes, settings, monitoring,
-              capture formats, remote operation, playback, export, and field
-              troubleshooting.
+              Follow a sunset shoot from shutter speed to playback. Scroll through the steps or tap a screenshot to enlarge it.
+            </p>
+            <p className="tourLinks">
+              <a href="#quick-start">First recording ↓</a>
+              <a href="#exposure-controls">Exposure ↓</a>
+              <a href="#color-grading-luts">LUTs ↓</a>
             </p>
           </div>
           <Image
@@ -91,15 +95,28 @@ export default function DocsPage() {
               <article id={section.id} key={section.id}>
                 <h2>{section.title}</h2>
                 <p>{section.summary}</p>
+                <CameraWalk id={section.id} title={section.title} />
                 <ol>
                   {section.steps.map((step) => (
                     <li key={step}>{step}</li>
                   ))}
                 </ol>
+                {section.id === "exposure-controls" && (
+                  <p><a href="https://falsecolorapp.com/">Explore false color exposure charts</a></p>
+                )}
+                {section.id === "color-grading-luts" && (
+                  <p><a href="https://lutdesigner.com/make-a-cube-lut/">Learn how to make a .cube LUT on iPhone or iPad</a></p>
+                )}
+                {section.id === "color-grading-luts" && (
+                  <p><a data-analytics-event="app_store_click" data-analytics-location="lut-guide" href={appStoreUrl + "&ppid=461b4225-052e-4a1d-8515-3437f7d2531d"}><Image src="/app-store-badge.svg" width={156} height={52} alt="See the Log and LUT workflow on the App Store" /></a></p>
+                )}
               </article>
             ))}
           </section>
         </div>
+        <a className="guideDownload" data-analytics-event="app_store_click" data-analytics-location="docs-footer" href={appStoreUrl}>
+          <Image src="/app-store-badge.svg" width={156} height={52} alt="Download Spencer’s Camera on the App Store" />
+        </a>
       </main>
     </>
   );

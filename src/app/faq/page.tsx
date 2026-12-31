@@ -56,7 +56,7 @@ export default function FAQPage() {
           <div className="navLinks">
             <Link href="/docs">Docs</Link>
             <Link href="/faq" aria-current="page">FAQ</Link>
-            <a href={appStoreUrl}>App Store</a>
+            <a data-analytics-event="app_store_click" data-analytics-location="faq" href={appStoreUrl}><Image src="/app-store-badge.svg" width={120} height={40} alt="Download Spencer’s Camera on the App Store" /></a>
           </div>
         </nav>
 
@@ -77,6 +77,9 @@ export default function FAQPage() {
             </article>
           ))}
         </section>
+        <a className="guideDownload" data-analytics-event="app_store_click" data-analytics-location="faq-footer" href={appStoreUrl}>
+          <Image src="/app-store-badge.svg" width={156} height={52} alt="Download Spencer’s Camera on the App Store" />
+        </a>
       </main>
     </>
   );
